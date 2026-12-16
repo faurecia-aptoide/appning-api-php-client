@@ -30,6 +30,8 @@ Create the Android Publisher service by passing an instance of `Appning\Client`.
 $service = new Appning\Service\AndroidPublisher\AndroidPublisher($client);
 ```
 
+To call another address or API version, see [API endpoint](../README.md#api-endpoint).
+
 ### Calling the API
 
 Access resources and methods from the service object in the form `$service->resource->method(args)`. For example, to call the batch update for one-time products:

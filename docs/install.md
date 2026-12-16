@@ -12,16 +12,17 @@ This page contains information about installing the Appning API Client Library f
 
 The preferred method is via [Composer](https://getcomposer.org/). Follow the [installation instructions](https://getcomposer.org/doc/00-intro.md) if you do not already have Composer installed.
 
-Once Composer is installed, run the following in your project root:
+The package is not on Packagist yet. Once Composer is installed, run these commands in your project root to install it from GitHub:
 
 ```sh
-composer require appning/apiclient
+composer config repositories.appning vcs https://github.com/faurecia-aptoide/appning-api-php-client
+composer require appning/apiclient:dev-main
 ```
 
 If you encounter a timeout, increase Composer’s process timeout, for example:
 
 ```sh
-COMPOSER_PROCESS_TIMEOUT=600 composer require appning/apiclient
+COMPOSER_PROCESS_TIMEOUT=600 composer require appning/apiclient:dev-main
 ```
 
 Or add this to the `config` section of your `composer.json`:
