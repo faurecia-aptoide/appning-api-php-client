@@ -49,7 +49,7 @@ try {
     $service = new AndroidPublisher($client);
 
     // 3. Build the request body for batch update
-    $packageName = "payments.qa.test14";
+    $packageName = "com.example.app";
 
     $batchRequestBody = [
         "oneTimeProduct" => [

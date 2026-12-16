@@ -23,10 +23,11 @@ The preferred method is via [composer](https://getcomposer.org/). Follow the
 [installation instructions](https://getcomposer.org/doc/00-intro.md) if you do not already have
 composer installed.
 
-Once composer is installed, execute the following command in your project root to install this library:
+The package is not on Packagist yet. Once composer is installed, run these commands in your project root to install it from GitHub:
 
 ```sh
-composer require appning/apiclient
+composer config repositories.appning vcs https://github.com/faurecia-aptoide/appning-api-php-client
+composer require appning/apiclient:dev-main
 ```
 
 If you're facing a timeout error then either increase the timeout for composer by adding the env flag as `COMPOSER_PROCESS_TIMEOUT=600 composer install` or you can put this in the `config` section of the composer schema:
@@ -106,7 +107,7 @@ See [`examples/androidpublisher-batch-update.php`](examples/androidpublisher-bat
 require_once __DIR__ . '/vendor/autoload.php';
 
 use Appning\Client;
-use Google\Service\AndroidPublisher\AndroidPublisher;
+use Appning\Service\AndroidPublisher\AndroidPublisher;
 use Appning\Exception as AppningException;
 
 // Check if serviceAccount.json exists
@@ -198,6 +199,14 @@ try {
 }
 ```
 
+### API endpoint
+
+By default the service calls `https://product.faa.faurecia-aptoide.com/api/8.20250801`. To call another address or API version, pass it as the second argument:
+
+```php
+$service = new AndroidPublisher($client, 'https://api.example.com/api/8.20250801');
+```
+
 ## Examples ##
 
 See the [`examples/`](examples) directory for examples of the key client features. The main example is:
@@ -217,4 +226,4 @@ Run the PHPUnit tests with PHPUnit.
 
 For support with the library the best place to ask is via email appsmarket.pay@forvia.com.
 
-If there is a specific bug with the library, please [file an issue](https://github.com/appning/appning-api-php-client/issues) in the GitHub issues tracker, including an example of the failing code and any specific errors retrieved. Feature requests can also be filed, as long as they are core library requests, and not-API specific: for those, refer to the documentation for the individual APIs for the best place to file requests. Please try to provide a clear statement of the problem that the feature would address.
+If there is a specific bug with the library, please [file an issue](https://github.com/faurecia-aptoide/appning-api-php-client/issues) in the GitHub issues tracker, including an example of the failing code and any specific errors retrieved. Feature requests can also be filed, as long as they are core library requests, and not-API specific: for those, refer to the documentation for the individual APIs for the best place to file requests. Please try to provide a clear statement of the problem that the feature would address.

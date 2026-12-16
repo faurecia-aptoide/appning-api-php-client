@@ -31,8 +31,8 @@ use Appning\Service\AndroidPublisher\Resource\MonetizationOneTimeProducts;
  */
 class AndroidPublisher extends Service
 {
-    public $rootUrl = 'https://product.faa.faurecia-aptoide.com/api/8.20240517';
-    public $rootUrlTemplate = 'https://product.faa.faurecia-aptoide.com/api/8.20240517';
+    public $rootUrl = 'https://product.faa.faurecia-aptoide.com/api/8.20250801';
+    public $rootUrlTemplate = 'https://product.faa.faurecia-aptoide.com/api/8.20250801';
     public $servicePath = '';
     public $version = 'v3';
     public $serviceName = 'androidpublisher';
@@ -45,11 +45,17 @@ class AndroidPublisher extends Service
      *
      * @param \Appning\Client|array $clientOrConfig The client used to deliver requests, or a
      *                                             config array to pass to a new Client instance.
+     * @param string|null $rootUrl The address of the API, with its version. Default: Production.
      */
-    public function __construct($clientOrConfig = [])
+    public function __construct($clientOrConfig = [], $rootUrl = null)
     {
         parent::__construct($clientOrConfig);
-        
+
+        if ($rootUrl) {
+            $this->rootUrl = $rootUrl;
+            $this->rootUrlTemplate = $rootUrl;
+        }
+
         // Override monetization_onetimeproducts resource with custom JWT Bearer authentication
         $this->monetization_onetimeproducts = new MonetizationOneTimeProducts(
             $this,

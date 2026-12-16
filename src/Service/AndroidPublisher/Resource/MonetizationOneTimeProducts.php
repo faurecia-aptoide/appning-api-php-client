@@ -53,81 +53,26 @@ class MonetizationOneTimeProducts extends Resource
      * @param array|\Appning\Model $body Request body data. Can be an array or a Model object
      *                                  (e.g., Google\Service\AndroidPublisher\BatchUpdateOneTimeProductsRequest
      *                                  from google/apiclient-services).
-     * @param array $jwtClaims Optional JWT claims to include in the token (iss and sub default to clientId from serviceAccount.json)
      * @param array $optParams Optional parameters
      * @return mixed The decoded response body
      * @throws GoogleException
      */
-    private function batchUpdate($packageName, $body, $jwtClaims = [], $optParams = [])
+    private function batchUpdate($packageName, $body, $optParams = [])
     {
-        // Validate packageName
         if (empty($packageName)) {
             throw new GoogleException('packageName is required');
         }
 
-        // Generate JWT token with claims
-        $token = $this->generateJwtToken($packageName, $jwtClaims);
+        // The client signs the token with these credentials when it sends the request.
+        if (!$this->service->getClient()->getCredentials() instanceof JwtBearerCredentials) {
+            throw new GoogleException('JWT Bearer credentials are required. Use fromServiceAccountFile() to set credentials.');
+        }
 
-        // Prepare parameters in the format expected by call()
         $params = [
             'packageName' => $packageName,
             'postBody' => $body,
         ];
 
-        // Add optParams if provided
-        if (!empty($optParams)) {
-            $params = array_merge($params, $optParams);
-        }
-
-        // Get client from service
-        $client = $this->service->getClient();
-
-        // Use defer to get Request without executing
-        $wasDeferred = $client->shouldDefer();
-        $client->setDefer(true);
-
-        try {
-            // Call parent::call() which returns Request
-            $request = parent::call('batchUpdate', [$params]);
-
-            // Add JWT token to Authorization header
-            $request = $request->withHeader('Authorization', 'Bearer ' . $token);
-
-            // Execute request
-            $client->setDefer($wasDeferred);
-            return $client->execute($request);
-        } catch (\Exception $e) {
-            $client->setDefer($wasDeferred);
-            throw $e;
-        }
-    }
-
-    /**
-     * Generate JWT token with claims.
-     *
-     * Uses clientId from serviceAccount.json for iss and sub when available.
-     *
-     * @param string $packageName The package name (fallback for iss/sub when clientId is not set)
-     * @param array $jwtClaims Optional additional JWT claims
-     * @return string The signed JWT token
-     * @throws GoogleException
-     */
-    private function generateJwtToken($packageName, $jwtClaims = [])
-    {
-        $client = $this->service->getClient();
-        $credentials = $client->getCredentials();
-
-        if (!$credentials instanceof JwtBearerCredentials) {
-            throw new GoogleException('JWT Bearer credentials are required. Use fromServiceAccountFile() to set credentials.');
-        }
-
-        // Use clientId from serviceAccount.json for iss and sub; fallback to packageName
-        $issSub = $credentials->getClientId() ?? $client->getClientId() ?? $packageName;
-        $claims = array_merge([
-            'iss' => $issSub,
-            'sub' => $issSub,
-        ], $jwtClaims);
-
-        return $credentials->generateToken($claims);
+        return parent::call('batchUpdate', [array_merge($params, $optParams)]);
     }
 }
